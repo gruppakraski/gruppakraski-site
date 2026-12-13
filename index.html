@@ -489,14 +489,10 @@
       var diff = target - Date.now();
       if (diff <= 0){ el.textContent = "Тур продолжается — смотрите даты ниже"; return; }
       var days = Math.floor(diff/86400000), hours = Math.floor(diff%86400000/3600000);
-      var mins = Math.floor(diff%3600000/60000), secs = Math.floor(diff%60000/1000);
-      function num(n){ return "<span class='cd-num'>"+n+"</span>"; }
-      el.innerHTML = "До ближайшего концерта (" + next.city + "): " + num(days) + " " + plural(days,["день","дня","дней"]).split(" ")[1] + " " + num(hours) + " ч " + num(mins) + " мин " + num(secs) + " сек";
-      var nums = el.querySelectorAll(".cd-num"); var last = nums[nums.length-1];
-      if (last){ last.classList.remove("flip"); void last.offsetWidth; last.classList.add("flip"); }
+      el.innerHTML = "До ближайшего концерта (" + next.city + "): " + "<span class='cd-num'>" + days + "</span> " + plural(days,["день","дня","дней"]).split(" ")[1] + " и " + "<span class='cd-num'>" + hours + "</span> " + plural(hours,["час","часа","часов"]).split(" ")[1];
     }
     tick();
-    setInterval(tick, 1000);
+    setInterval(tick, 60000);
   }
   function applyGigs(gigs){
     var sorted = renderGigs(gigs);
