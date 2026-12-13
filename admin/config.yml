@@ -1,0 +1,41 @@
+backend:
+  name: git-gateway
+  branch: main
+
+locale: ru
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "concerts"
+    label: "Концерты"
+    files:
+      - name: "concerts"
+        label: "Список концертов"
+        file: "data/concerts.json"
+        fields:
+          - name: "concerts"
+            label: "Концерты"
+            label_singular: "Концерт"
+            widget: "list"
+            summary: "{{fields.date}} — {{fields.city}}"
+            fields:
+              - name: "date"
+                label: "Дата"
+                widget: "datetime"
+                format: "YYYY-MM-DD"
+                date_format: "DD.MM.YYYY"
+                time_format: false
+              - name: "city"
+                label: "Город"
+                widget: "string"
+              - name: "venue"
+                label: "Площадка"
+                widget: "string"
+                hint: "Например: «Максимилианс» · начало в 19:00"
+              - name: "tickets"
+                label: "Ссылка на билеты у агрегатора"
+                widget: "string"
+                required: false
+                hint: "Если оставить пустым — на сайте будет «Билеты скоро»"
