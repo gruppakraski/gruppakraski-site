@@ -227,6 +227,13 @@
   .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
   .reveal.in{opacity:1;transform:none}
   @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero-photo img{animation:none}}
+
+  h1.word i{transition:transform .25s ease,text-shadow .25s ease;cursor:default}
+  h1.word i:hover,h1.word i:active{transform:translateY(-.06em) scale(1.06);text-shadow:0 0 26px currentColor}
+  .countdown .cd-num{display:inline-block;min-width:.62em;text-align:center;background:rgba(255,255,255,.08);border-radius:6px;padding:0 .12em;font-variant-numeric:tabular-nums}
+  .countdown .cd-num.flip{animation:cd-flip .45s ease}
+  @keyframes cd-flip{0%{transform:rotateX(90deg);opacity:.2}100%{transform:rotateX(0);opacity:1}}
+  .album img,.album .soon-cover{transition:transform .18s ease;will-change:transform}
 </style>
 <script>if("scrollRestoration" in history)history.scrollRestoration="manual";if(!location.hash)window.scrollTo(0,0);</script>
 </head>
@@ -482,10 +489,14 @@
       var diff = target - Date.now();
       if (diff <= 0){ el.textContent = "Тур продолжается — смотрите даты ниже"; return; }
       var days = Math.floor(diff/86400000), hours = Math.floor(diff%86400000/3600000);
-      el.textContent = "До ближайшего концерта (" + next.city + "): " + plural(days,["день","дня","дней"]) + " и " + plural(hours,["час","часа","часов"]);
+      var mins = Math.floor(diff%3600000/60000), secs = Math.floor(diff%60000/1000);
+      function num(n){ return "<span class='cd-num'>"+n+"</span>"; }
+      el.innerHTML = "До ближайшего концерта (" + next.city + "): " + num(days) + " " + plural(days,["день","дня","дней"]).split(" ")[1] + " " + num(hours) + " ч " + num(mins) + " мин " + num(secs) + " сек";
+      var nums = el.querySelectorAll(".cd-num"); var last = nums[nums.length-1];
+      if (last){ last.classList.remove("flip"); void last.offsetWidth; last.classList.add("flip"); }
     }
     tick();
-    setInterval(tick, 60000);
+    setInterval(tick, 1000);
   }
   function applyGigs(gigs){
     var sorted = renderGigs(gigs);
@@ -578,6 +589,16 @@ function show(){var h=window.innerHeight;els.forEach(function(e){var r=e.getBoun
 window.addEventListener('scroll',show,{passive:true});window.addEventListener('resize',show);
 show();setTimeout(show,300);setTimeout(show,1000);
 setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},4000);})();
+</script>
+
+<script>
+(function(){document.addEventListener('mousemove',function(ev){
+var card=ev.target.closest?ev.target.closest('.album'):null;
+document.querySelectorAll('.album img,.album .soon-cover').forEach(function(im){if(!card||!card.contains(im))im.style.transform='';});
+if(!card)return;var cover=card.querySelector('img,.soon-cover');if(!cover)return;
+var r=card.getBoundingClientRect();var x=(ev.clientX-r.left)/r.width-.5, y=(ev.clientY-r.top)/r.height-.5;
+cover.style.transform='perspective(600px) rotateY('+(x*14)+'deg) rotateX('+(-y*14)+'deg) scale(1.04)';});
+document.addEventListener('mouseleave',function(){document.querySelectorAll('.album img,.album .soon-cover').forEach(function(im){im.style.transform='';});});})();
 </script>
 </body>
 </html>
