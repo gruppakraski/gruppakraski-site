@@ -65,8 +65,8 @@
   .hero-sub{font-size:clamp(19px,2.4vw,25px);font-weight:600;line-height:1.35;margin:20px 0 8px;max-width:26ch}
   .hero-note{color:var(--muted);margin:0 0 16px;max-width:48ch}
   .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
-  .hero-photo{position:relative}
-  .hero-photo img{width:100%;aspect-ratio:4/3.1;object-fit:cover;border-radius:var(--radius)}
+  .hero-photo{position:relative;overflow:hidden;border-radius:var(--radius)}
+  .hero-photo img{width:100%;aspect-ratio:4/3.1;object-fit:cover;border-radius:var(--radius);animation:hero-zoom 24s ease-in-out infinite alternate}@keyframes hero-zoom{from{transform:scale(1)}to{transform:scale(1.08)}}
   .hero-badge{position:absolute;left:16px;bottom:16px;background:rgba(8,8,14,.78);color:#fff;backdrop-filter:blur(8px);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:600;line-height:1.35}
   .hero-badge b{color:var(--yellow)}
   @media(max-width:900px){.hero-grid{grid-template-columns:1fr;padding:36px 0 40px;gap:26px}}
@@ -223,6 +223,10 @@
   footer.site{padding:34px 0 44px;color:var(--muted);font-size:14px}
   footer.site .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
 
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero-photo img{animation:none}}
 </style>
 <script>if("scrollRestoration" in history)history.scrollRestoration="manual";if(!location.hash)window.scrollTo(0,0);</script>
 </head>
@@ -565,6 +569,13 @@
 
 
 })();
+</script>
+
+<script>
+(function(){var els=document.querySelectorAll('section');els.forEach(function(e){e.classList.add('reveal')});
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08});
+els.forEach(function(e){io.observe(e)});})();
 </script>
 </body>
 </html>
