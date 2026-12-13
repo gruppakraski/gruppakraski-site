@@ -572,10 +572,12 @@
 </script>
 
 <script>
-(function(){var els=document.querySelectorAll('section');els.forEach(function(e){e.classList.add('reveal')});
-if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
-var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08});
-els.forEach(function(e){io.observe(e)});})();
+(function(){var els=[].slice.call(document.querySelectorAll('section'));
+els.forEach(function(e){e.classList.add('reveal')});
+function show(){var h=window.innerHeight;els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<h*0.92&&r.bottom>0)e.classList.add('in')})}
+window.addEventListener('scroll',show,{passive:true});window.addEventListener('resize',show);
+show();setTimeout(show,300);setTimeout(show,1000);
+setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},4000);})();
 </script>
 </body>
 </html>
