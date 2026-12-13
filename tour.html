@@ -327,7 +327,7 @@
 </script>
 
 <script>
-(function(){var els=[].slice.call(document.querySelectorAll('section'));
+(function(){var els=[].slice.call(document.querySelectorAll('section,.reveal'));
 els.forEach(function(e){e.classList.add('reveal')});
 function show(){var h=window.innerHeight;els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<h*0.92&&r.bottom>0)e.classList.add('in')})}
 window.addEventListener('scroll',show,{passive:true});window.addEventListener('resize',show);
