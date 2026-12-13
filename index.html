@@ -73,10 +73,10 @@
 
   /* marquee */
   .marquee{overflow:hidden;border-block:1px solid var(--line);padding:14px 0;background:var(--bg)}
-  .marquee-track{display:flex;gap:0;width:max-content;animation:scroll 30s linear infinite;font-family:"Dela Gothic One",sans-serif;font-size:17px;white-space:nowrap}
+  .marquee-track{display:inline-block;width:max-content;animation:marquee-scroll 30s linear infinite;will-change:transform;font-family:"Dela Gothic One",sans-serif;font-size:17px;white-space:nowrap}
   .marquee-track span{padding:0 18px}
   .marquee-track .dot{padding:0;color:var(--pink)}
-  @keyframes scroll{to{transform:translateX(-50%)}}
+  @keyframes marquee-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
   @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}html{scroll-behavior:auto}}
 
   section{padding:64px 0}
@@ -254,7 +254,7 @@
   </div>
 
   <div class="marquee" aria-hidden="true">
-    <div class="marquee-track" id="marquee"></div>
+    <div class="marquee-track" id="marquee"><span>Старший брат</span><span class='dot'>★</span><span>Он не знает ничего</span><span class='dot'>★</span><span>Оранжевое солнце</span><span class='dot'>★</span><span>Я люблю тебя, Сергей</span><span class='dot'>★</span><span>Сегодня к маме я приехала домой</span><span class='dot'>★</span><span>Весна</span><span class='dot'>★</span><span>Те, кто любит</span><span class='dot'>★</span><span>Раз-два-три-четыре</span><span class='dot'>★</span><span>Старший брат</span><span class='dot'>★</span><span>Он не знает ничего</span><span class='dot'>★</span><span>Оранжевое солнце</span><span class='dot'>★</span><span>Я люблю тебя, Сергей</span><span class='dot'>★</span><span>Сегодня к маме я приехала домой</span><span class='dot'>★</span><span>Весна</span><span class='dot'>★</span><span>Те, кто любит</span><span class='dot'>★</span><span>Раз-два-три-четыре</span><span class='dot'>★</span></div>
   </div>
 
   <!-- GROUP + SOCIALS -->
