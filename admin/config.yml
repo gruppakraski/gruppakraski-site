@@ -1,6 +1,9 @@
 backend:
-  name: git-gateway
+  name: github
+  repo: gruppakraski/gruppakraski-site
   branch: main
+  base_url: https://decap-oauth.sudiorlm1.workers.dev
+  auth_endpoint: auth
 
 locale: ru
 
