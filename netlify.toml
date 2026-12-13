@@ -1,0 +1,9 @@
+[build]
+  publish = "."
+
+# Афиша должна обновляться сразу после публикации в админке,
+# поэтому файл концертов не кэшируем.
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "no-cache"
