@@ -318,7 +318,8 @@ section[id],main[id]{scroll-margin-top:150px}
       <p class="lead">Декабрь 2026 — 2027 год. Даты с официального сайта группы.</p>
       <div class="countdown" id="countdown"><span class="pulse"></span><span id="countdown-text">До ближайшего концерта…</span></div>
       <div id="gig-list"></div>
-      <p class="gigs-note">Полный график тура — на <a href="tour.html">странице тура</a>, а новости и видео с концертов — на <a href="https://vk.com/gruppakraski" target="_blank" rel="noopener">странице ВКонтакте</a>.</p>
+      <p style="text-align:center;margin:28px 0 8px"><a class="btn btn-accent" href="tour.html" style="font-size:18px;padding:16px 34px;min-height:56px">Посмотреть все концерты →</a></p>
+      <p class="gigs-note">Новости и видео с концертов — на <a href="https://vk.com/gruppakraski" target="_blank" rel="noopener">странице ВКонтакте</a>.</p>
     </div>
   </section>
 
@@ -464,7 +465,8 @@ section[id],main[id]{scroll-margin-top:150px}
     var now = new Date();
     var today = now.getFullYear()+"-"+("0"+(now.getMonth()+1)).slice(-2)+"-"+("0"+now.getDate()).slice(-2);
     var sorted = gigs.slice().sort(function(a,b){ return String(a.date).localeCompare(String(b.date)); });
-    document.getElementById("gig-list").innerHTML = sorted.map(function(g){
+    var upcoming = sorted.filter(function(g){ return !g.date || g.date >= today; }).slice(0, 6);
+    document.getElementById("gig-list").innerHTML = upcoming.map(function(g){
       var parts = String(g.date || "").split("-");
       var d = parts[2] ? String(parseInt(parts[2], 10)) : "";
       var m = parts[1] ? (MONTHS[parseInt(parts[1], 10) - 1] || "") : "";
