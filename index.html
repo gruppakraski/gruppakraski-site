@@ -25,14 +25,14 @@
   @media(max-width:640px){.wrap{width:calc(100% - 32px)}}
 
   /* nav */
-  .nav{position:sticky;top:0;z-index:50;background:var(--nav);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav{position:sticky;top:0;z-index:50;background:#08080e;border-bottom:1px solid var(--line)}
   .nav-in{display:flex;align-items:center;gap:18px;padding:18px 0 14px}
-  .logo{font-family:"Dela Gothic One",sans-serif;font-size:22px;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+  .logo{font-family:"Dela Gothic One",sans-serif;font-size:22px;line-height:1.35;padding:4px 0;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
   .logo i{font-style:normal}
   .logo i:nth-child(1){color:var(--yellow)} .logo i:nth-child(2){color:var(--red)} .logo i:nth-child(3){color:var(--orange)}
   .logo i:nth-child(4){color:var(--blue)} .logo i:nth-child(5){color:var(--violet)} .logo i:nth-child(6){color:var(--pink)}
   .nav-links{display:flex;gap:4px;margin-left:auto}
-  .nav-links a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:999px}
+  .nav-links a{text-decoration:none;font-weight:600;font-size:15px;line-height:1.4;padding:10px 12px;border-radius:999px}
   .nav-links a:hover{background:var(--bg2)}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 22px;border:1px solid transparent;min-height:48px;font-size:16px}
   .btn-accent{background:var(--accent);color:var(--on-accent)}
@@ -234,8 +234,10 @@
   .countdown .cd-num.flip{animation:cd-flip .45s ease}
   @keyframes cd-flip{0%{transform:rotateX(90deg);opacity:.2}100%{transform:rotateX(0);opacity:1}}
   .album img,.album .soon-cover{transition:transform .18s ease;will-change:transform}
+@media(max-width:1100px){.nav-links a{padding:8px 7px;font-size:14px}.logo{font-size:19px}}
+@media(max-width:860px){.nav-links{display:none}}
 </style>
-<script>if("scrollRestoration" in history)history.scrollRestoration="manual";if(!location.hash)window.scrollTo(0,0);</script>
+<script>if("scrollRestoration" in history)history.scrollRestoration="manual";if(!location.hash){window.scrollTo({top:0,left:0,behavior:"instant"});window.addEventListener("load",function(){if(!location.hash)window.scrollTo({top:0,left:0,behavior:"instant"})})}</script>
 </head>
 <body>
 
