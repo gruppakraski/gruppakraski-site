@@ -9,14 +9,14 @@
     {
       "date": "2026-12-16",
       "city": "Самара",
-      "venue": "«Максимилианс» · начало в 19:00",
-      "tickets": ""
+      "venue": "«Максимилианс» · начало в 21:00",
+      "tickets": "https://go.maximilians.ru/samara?event=23661"
     },
     {
       "date": "2026-12-17",
       "city": "Казань",
-      "venue": "«Максимилианс» · начало в 19:00",
-      "tickets": ""
+      "venue": "«Максимилианс» · начало в 21:00",
+      "tickets": "https://go.maximilians.ru/kazan?event=23667"
     },
     {
       "date": "2026-12-22",
@@ -27,8 +27,8 @@
     {
       "date": "2026-12-23",
       "city": "Красноярск",
-      "venue": "«Максимилианс» · начало в 19:00",
-      "tickets": ""
+      "venue": "«Максимилианс» · начало в 21:00",
+      "tickets": "https://go.maximilians.ru/krs?event=23659"
     }
   ]
 }
