@@ -23,6 +23,48 @@
       "city": "Красноярск",
       "venue": "«Максимилианс» · начало в 21:00",
       "tickets": "https://go.maximilians.ru/krs?event=23659"
+    },
+    {
+      "date": "2027-01-04",
+      "city": "Мытищи",
+      "venue": "ДК «Яуза» · «Дискотека Союз» · начало в 18:00",
+      "tickets": "https://tickets.vk.ru/moskva/event/diskoteka-soiuz-mytishchi-1343511"
+    },
+    {
+      "date": "2027-01-08",
+      "city": "Зеленоград",
+      "venue": "КЦ «Зеленоград» · «Дискотека Союз» · начало в 18:00",
+      "tickets": "https://tickets.vk.ru/moskva/event/diskoteka-soiuz-1356893"
+    },
+    {
+      "date": "2027-01-09",
+      "city": "Подольск",
+      "venue": "ДК «Октябрь» · «Дискотека Союз» · начало в 18:00",
+      "tickets": "https://msk.kassir.ru/koncert/dk-oktyabr-podolsk/diskoteka-soyuz-gpodolsk_2027-01-09"
+    },
+    {
+      "date": "2027-01-15",
+      "city": "Уфа",
+      "venue": "«Максимилианс» · начало в 20:00",
+      "tickets": "https://go.maximilians.ru/ufa?event=24283"
+    },
+    {
+      "date": "2027-01-16",
+      "city": "Челябинск",
+      "venue": "«Максимилианс»",
+      "tickets": "https://go.maximilians.ru/chel?event=24281"
+    },
+    {
+      "date": "2027-03-27",
+      "city": "Тула",
+      "venue": "Дискотека",
+      "tickets": ""
+    },
+    {
+      "date": "2027-04-16",
+      "city": "Сергиев Посад",
+      "venue": "Дискотека",
+      "tickets": ""
     }
   ]
 }
