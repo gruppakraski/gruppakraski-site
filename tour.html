@@ -273,6 +273,10 @@ section[id],main[id]{scroll-margin-top:150px}
       return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
     });
   }
+
+  var CITY_TZ={"Калининград":"+02:00","Москва":"+03:00","Санкт-Петербург":"+03:00","Минск":"+03:00","Бугульма":"+03:00","Казань":"+03:00","Самара":"+04:00","Ижевск":"+04:00","Уфа":"+05:00","Челябинск":"+05:00","Екатеринбург":"+05:00","Тюмень":"+05:00","Омск":"+06:00","Новосибирск":"+07:00","Красноярск":"+07:00","Иркутск":"+08:00","Якутск":"+09:00","Владивосток":"+10:00","Хабаровск":"+10:00","Магадан":"+11:00","Камчатка":"+12:00","Петропавловск-Камчатский":"+12:00"};
+  function gigStart(g){ return new Date(g.date + "T" + (((g.venue||"").match(/(\d{2}:\d{2})/)||[])[1] || "19:00") + ":00" + (CITY_TZ[g.city] || "+03:00")).getTime(); }
+  function isPastGig(g){ return g.date && Date.now() > gigStart(g) + 2*60*60*1000; }
   function renderGigs(gigs){
     var now = new Date();
     var today = now.getFullYear()+"-"+("0"+(now.getMonth()+1)).slice(-2)+"-"+("0"+now.getDate()).slice(-2);
@@ -281,7 +285,7 @@ section[id],main[id]{scroll-margin-top:150px}
       var parts = String(g.date || "").split("-");
       var d = parts[2] ? String(parseInt(parts[2], 10)) : "";
       var m = parts[1] ? (MONTHS[parseInt(parts[1], 10) - 1] || "") : "";
-      var past = g.date && g.date < today;
+      var past = isPastGig(g);
       var ticket = past
         ? "<span class='tickets-soon gig-done'>✓ Состоялось</span>"
         : g.tickets
@@ -296,7 +300,7 @@ section[id],main[id]{scroll-margin-top:150px}
   function startCountdown(gigs){
     var now = new Date();
     var today = now.getFullYear()+"-"+("0"+(now.getMonth()+1)).slice(-2)+"-"+("0"+now.getDate()).slice(-2);
-    var next = gigs.filter(function(g){ return g.date && g.date >= today; })[0];
+    var next = gigs.filter(function(g){ return g.date && !isPastGig(g); })[0];
     var el = document.getElementById("countdown-text");
     if (!next){ el.textContent = "Тур продолжается — смотрите даты ниже"; return; }
     var TZ={"Калининград":"+02:00","Москва":"+03:00","Санкт-Петербург":"+03:00","Минск":"+03:00","Бугульма":"+03:00","Казань":"+03:00","Самара":"+04:00","Ижевск":"+04:00","Уфа":"+05:00","Челябинск":"+05:00","Екатеринбург":"+05:00","Тюмень":"+05:00","Омск":"+06:00","Новосибирск":"+07:00","Красноярск":"+07:00","Иркутск":"+08:00","Якутск":"+09:00","Владивосток":"+10:00","Хабаровск":"+10:00","Магадан":"+11:00","Камчатка":"+12:00","Петропавловск-Камчатский":"+12:00"};
