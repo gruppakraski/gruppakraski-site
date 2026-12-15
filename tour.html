@@ -222,7 +222,7 @@
 @media(max-width:860px){.nav-links{display:none}}
 section[id],main[id]{scroll-margin-top:150px}
 </style>
-<script>if("scrollRestoration" in history)history.scrollRestoration="manual";function __top(){if(!location.hash)window.scrollTo(0,0)}__top();document.addEventListener("DOMContentLoaded",__top);window.addEventListener("load",__top);window.addEventListener("pageshow",__top);</script>
+<script>if("scrollRestoration" in history)history.scrollRestoration="manual";function __go(){if(location.hash){var e=document.querySelector(location.hash);if(e){window.scrollTo(0,e.getBoundingClientRect().top+window.scrollY-150)}}else window.scrollTo(0,0)}document.addEventListener("DOMContentLoaded",__go);window.addEventListener("load",function(){__go();setTimeout(__go,350);setTimeout(__go,900)});</script>
 </head>
 <body>
 
